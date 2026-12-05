@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#140709" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="A warm retro red & gold 3D particle Christmas tree greeting card · 送给朋友的暖意红金3D粒子圣诞树贺卡" />
+  <meta property="og:title" content="Merry Christmas · 圣诞快乐 | 3D 粒子圣诞树贺卡" />
+  <meta property="og:description" content="点亮属于你的圣诞树，写下新年心愿 ✨ Light up your 3D particle Christmas tree" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://gy9jf8sn7z-crypto.github.io/christmas-card/" />
+  <meta property="og:image" content="https://gy9jf8sn7z-crypto.github.io/christmas-card/cover.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Merry Christmas · 圣诞快乐 | 3D 粒子圣诞树贺卡" />
+  <meta name="twitter:description" content="点亮属于你的圣诞树，写下新年心愿 ✨ Light up your 3D particle Christmas tree" />
+  <meta name="twitter:image" content="https://gy9jf8sn7z-crypto.github.io/christmas-card/cover.jpg" />
+  <link rel="canonical" href="https://gy9jf8sn7z-crypto.github.io/christmas-card/" />
+  <title>Merry Christmas · 3D 粒子圣诞树贺卡</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2319090b'/%3E%3Cpath d='M32 8l4.5 9.2 10.1 1.5-7.3 7.1 1.7 10.1L32 31.1l-9 4.8 1.7-10.1-7.3-7.1 10.1-1.5z' fill='%23ffd269'/%3E%3Cpath d='M32 18L17 48h30L32 18z' fill='%231e6b43' opacity='0.9'/%3E%3Ccircle cx='27' cy='36' r='2.8' fill='%23e83845'/%3E%3Ccircle cx='37' cy='41' r='2.8' fill='%23ffd269'/%3E%3Ccircle cx='32' cy='29' r='2.4' fill='%23e83845'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body class="state-opening">
+  <div id="app" class="app-shell">
+    <!-- Fullscreen 3D WebGL Particle Canvas -->
+    <canvas id="scene-canvas" aria-label="3D Particle Christmas Tree"></canvas>
+
+    <!-- Warm Retro Hearth Ambient Vignette -->
+    <div class="ambient-vignette" aria-hidden="true"></div>
+
+    <!-- Floating Wish Star Overlay Markers (screen-projected from 3D) -->
+    <div id="wish-markers" class="wish-markers" aria-live="polite"></div>
+
+    <!-- Top Compact Status & Controls -->
+    <header class="top-bar">
+      <div class="brand-pill" id="top-title-badge">
+        <span class="spark-dot" aria-hidden="true"></span>
+        <span id="badge-text">MERRY CHRISTMAS · 2026</span>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" id="btn-audio" class="icon-pill" aria-label="Toggle music" title="音乐开关 / Sound">
+          <svg class="icon-svg icon-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg class="icon-svg icon-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <button type="button" id="btn-create-mini" class="pill-btn subtle-pill" data-i18n="makeCardMini">
+          制作贺卡 / Create
+        </button>
+      </div>
+    </header>
+
+    <!-- Immersive Opening Ritual Screen -->
+    <section id="opening-overlay" class="opening-overlay" role="dialog" aria-modal="true" aria-labelledby="opening-title">
+      <div class="opening-content">
+        <div class="opening-crest" aria-hidden="true">
+          <div class="crest-ring"></div>
+          <div class="crest-star">✦</div>
+        </div>
+        <p class="opening-kicker" id="opening-kicker">A WARM HOLIDAY GIFT · 节日来信</p>
+        <h1 class="opening-title" id="opening-title">To 亲爱的朋友</h1>
+        <p class="opening-sub" id="opening-sub">有人为你点亮了一棵暖光圣诞树<br/>Someone lit a festive Christmas tree for you</p>
+        <button type="button" id="btn-light-up" class="primary-cta">
+          <span class="cta-glow" aria-hidden="true"></span>
+          <span id="btn-light-up-label">✨ 点亮圣诞树 · Light Up</span>
+        </button>
+        <p class="opening-hint" id="opening-hint">开启后将伴随八音盒旋律与星空交互 · Sound &amp; Motion Ready</p>
+      </div>
+    </section>
+
+    <!-- Main Interactive Tree HUD & Collapsible Glass Greeting Card -->
+    <main id="tree-hud" class="tree-hud" aria-hidden="true">
+      <!-- Subtle Interaction Guide Hint (auto-fades after interaction) -->
+      <div id="gesture-hint" class="gesture-hint">
+        <span id="gesture-hint-text">单指滑动绘制星尘 · 轻点夜空放烟花 · 晃动手机感受3D景深</span>
+      </div>
+
+      <!-- Floating Action Bar Above Card -->
+      <div class="hud-toolbar">
+        <button type="button" id="btn-wish" class="pill-btn accent-pill">
+          <span aria-hidden="true">🌠</span>
+          <span id="btn-wish-label">许愿星 · Make a Wish</span>
+        </button>
+        <button type="button" id="btn-toggle-card" class="pill-btn glass-pill" aria-expanded="true">
+          <span id="btn-toggle-card-label">收起贺卡 · Hide</span>
+        </button>
+      </div>
+
+      <!-- Bottom Frosted Glass Greeting Card -->
+      <article id="greeting-card" class="greeting-card">
+        <div class="card-corner-ornament top-left" aria-hidden="true">❖</div>
+        <div class="card-corner-ornament top-right" aria-hidden="true">❖</div>
+
+        <div class="card-header-row">
+          <div class="card-recipient">
+            <span class="label-tag" id="card-to-label">TO</span>
+            <span id="card-to-name" class="recipient-name">亲爱的朋友</span>
+          </div>
+          <span class="festive-stamp">🎄 MERRY XMAS</span>
+        </div>
+
+        <p id="card-message" class="card-message">
+          愿这棵暖金与红光点亮的圣诞树，为你带来整个冬天的温柔与幸运。圣诞快乐，新年万事顺意！
+        </p>
+
+        <!-- Attached Reply Wish Banner (shown when opened from a reply link carrying a wish) -->
+        <div id="received-wish-banner" class="received-wish-banner hidden">
+          <span class="wish-banner-icon" aria-hidden="true">★</span>
+          <div class="wish-banner-body">
+            <span class="wish-banner-title" id="received-wish-title">附带的许愿星 · Attached Wish</span>
+            <p class="wish-banner-text" id="received-wish-text"></p>
+          </div>
+        </div>
+
+        <div class="card-footer-row">
+          <div class="card-signature">
+            <span class="label-tag" id="card-from-label">FROM</span>
+            <span id="card-from-name" class="signature-name">你的好朋友</span>
+          </div>
+          <button type="button" id="btn-reply-wish" class="mini-link-btn hidden">
+            ✨ 回赠愿望 · Send Wish Back
+          </button>
+        </div>
+      </article>
+    </main>
+
+    <!-- Wish Input Modal -->
+    <div id="wish-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="wish-modal-title">
+      <div class="modal-panel glass-panel">
+        <button type="button" class="modal-close" id="btn-close-wish" aria-label="Close">✕</button>
+        <div class="modal-badge">🌠 WISH UPON THE TREE</div>
+        <h2 id="wish-modal-title" class="modal-title">放飞一颗专属许愿星</h2>
+        <p id="wish-modal-desc" class="modal-desc">写下你的新年愿望，它将化作金色星光飞往圣诞树环绕闪烁。</p>
+
+        <form id="wish-form" class="modal-form">
+          <label class="field-group">
+            <span class="field-label" id="wish-author-label">你的署名 · Your Name (可选)</span>
+            <input type="text" id="wish-author-input" class="text-input" maxlength="24" placeholder="例如：小星 / Alex" />
+          </label>
+          <label class="field-group">
+            <span class="field-label" id="wish-text-label">愿望内容 · Your Wish</span>
+            <textarea id="wish-text-input" class="text-textarea" rows="3" maxlength="100" required placeholder="希望新的一年平安喜乐、所愿皆所得！"></textarea>
+          </label>
+
+          <div class="modal-actions">
+            <button type="submit" class="primary-cta compact-cta" id="btn-launch-wish">
+              ✨ 放飞许愿星 · Launch Wish
+            </button>
+          </div>
+        </form>
+
+        <!-- Shown after launching a wish so user can send it back to friend -->
+        <div id="wish-reply-box" class="wish-reply-box hidden">
+          <p class="reply-note" id="wish-reply-note">
+            你的许愿星已经绕着圣诞树闪烁啦！点击树边的金色星星可以随时查看，也可以把带着这个愿望的贺卡回赠给朋友。
+          </p>
+          <div class="reply-actions">
+            <button type="button" id="btn-copy-reply-link" class="pill-btn accent-pill full-width">
+              🎁 生成“带愿望回赠”链接 · Copy Reply Link
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wish Reader Popover (when tapping an orbiting wish star) -->
+    <div id="wish-reader" class="wish-reader hidden" role="dialog" aria-live="polite">
+      <button type="button" class="wish-reader-close" id="btn-close-reader" aria-label="Close">✕</button>
+      <div class="wish-reader-header">
+        <span class="wish-star-badge">★ 许愿星 · WISH STAR</span>
+        <span id="wish-reader-author" class="wish-reader-author"></span>
+      </div>
+      <p id="wish-reader-text" class="wish-reader-text"></p>
+      <div class="wish-reader-footer">
+        <button type="button" id="btn-share-this-wish" class="mini-link-btn">
+          🎁 用这颗愿望生成回赠链接 · Share Back
+        </button>
+      </div>
+    </div>
+
+    <!-- Customizer Drawer (Root URL direct entry or "Create" button) -->
+    <aside id="customizer-drawer" class="customizer-drawer hidden" role="dialog" aria-modal="true" aria-labelledby="customizer-title">
+      <div class="drawer-sheet glass-panel">
+        <div class="drawer-header">
+          <div>
+            <span class="modal-badge">🎄 CARD STUDIO</span>
+            <h2 id="customizer-title" class="drawer-title">定制专属圣诞树贺卡</h2>
+          </div>
+          <button type="button" id="btn-close-customizer" class="modal-close" aria-label="Close">✕</button>
+        </div>
+
+        <form id="customizer-form" class="customizer-form">
+          <div class="field-group">
+            <span class="field-label">贺卡语言 · Card Language</span>
+            <div class="segmented-control" id="lang-segmented">
+              <button type="button" class="seg-btn active" data-lang="bi">中英双语</button>
+              <button type="button" class="seg-btn" data-lang="zh">纯中文</button>
+              <button type="button" class="seg-btn" data-lang="en">English</button>
+            </div>
+          </div>
+
+          <div class="two-col-fields">
+            <label class="field-group">
+              <span class="field-label">收件人称呼 · To</span>
+              <input type="text" id="input-to" class="text-input" maxlength="24" placeholder="亲爱的朋友 / Alex" />
+            </label>
+            <label class="field-group">
+              <span class="field-label">你的落款 · From</span>
+              <input type="text" id="input-from" class="text-input" maxlength="24" placeholder="你的好朋友" />
+            </label>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <span class="field-label">祝福正文 · Message</span>
+              <span class="template-hint">快捷模板 · Presets:</span>
+            </div>
+            <div id="preset-chips" class="preset-chips"></div>
+            <textarea id="input-msg" class="text-textarea" rows="3" maxlength="220" placeholder="写下你想对 TA 说的圣诞祝福..."></textarea>
+          </div>
+
+          <div id="local-file-notice" class="local-file-notice hidden">
+            <p class="notice-text">
+              ⚠️ 当前以本地文件 (<code>file://</code>) 打开，直接复制的链接无法在手机 Safari 或微信打开。请将整个 <strong>Christmas Card</strong> 文件夹上传托管为 <code>https://</code> 网页后使用；若已部署，可在下方填入线上网址前缀：
+            </p>
+            <input type="url" id="input-hosted-base" class="text-input notice-input" placeholder="例如：https://gy9jf8sn7z-crypto.github.io/christmas-card/" />
+          </div>
+
+          <div class="customizer-actions">
+            <button type="button" id="btn-preview-opening" class="pill-btn glass-pill">
+              🎬 预览开场效果 · Preview
+            </button>
+            <button type="button" id="btn-copy-link" class="pill-btn glass-pill">
+              🔗 复制链接 · Copy Link
+            </button>
+          </div>
+
+          <button type="button" id="btn-copy-wechat" class="primary-cta full-cta">
+            💌 复制微信转发文案 + 链接 · Copy Share Text
+          </button>
+
+          <div id="share-url-preview" class="share-url-box hidden">
+            <span class="share-url-label">专属分享链接 · Share URL:</span>
+            <input type="text" id="share-url-output" class="share-url-input" readonly />
+          </div>
+        </form>
+      </div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Modular Classic Scripts (Zero Build, Works Over HTTP & file://) -->
+  <script defer src="./js/i18n.js"></script>
+  <script defer src="./js/codec.js"></script>
+  <script defer src="./js/audio.js"></script>
+  <script defer src="./js/webgl.js"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>
